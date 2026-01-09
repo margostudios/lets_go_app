@@ -1,4 +1,4 @@
-package com.example.lets_go
+package com.margostudios.letsgo
 
 import io.flutter.embedding.android.FlutterActivity
 
