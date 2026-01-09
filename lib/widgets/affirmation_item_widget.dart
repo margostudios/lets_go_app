@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../models/affirmation.dart';
 import '../services/app_provider.dart';
-import 'package:share_plus/share_plus.dart';
 import 'edit_affirmation_dialog.dart';
 
 class AffirmationItemWidget extends StatelessWidget {
@@ -88,15 +87,6 @@ class _ContextMenu extends StatelessWidget {
                 context: context,
                 builder: (context) => EditAffirmationDialog(affirmation: affirmation),
               );
-            },
-          ),
-          _buildMenuItem(
-            context,
-            icon: Icons.share,
-            title: 'Share Affirmation',
-            onTap: () {
-              Navigator.pop(context);
-              Share.share(affirmation.text);
             },
           ),
           _buildMenuItem(

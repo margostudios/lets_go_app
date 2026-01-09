@@ -1,7 +1,7 @@
 name: lets_go
 description: A simplified task and note management app
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.0+3
 
 environment:
   sdk: '>=3.0.0 <4.0.0'
@@ -20,7 +20,6 @@ dependencies:
   
   # UI
   intl: ^0.18.1
-  share_plus: ^7.2.1
   
   # Calendar integration
   add_2_calendar: ^3.0.1

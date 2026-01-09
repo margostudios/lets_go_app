@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../models/task.dart';
 import '../services/app_provider.dart';
-import 'package:share_plus/share_plus.dart';
 import 'edit_task_dialog.dart';
 
 class TaskItemWidget extends StatelessWidget {
@@ -137,15 +136,6 @@ class _ContextMenu extends StatelessWidget {
                 context: context,
                 builder: (context) => EditTaskDialog(task: task),
               );
-            },
-          ),
-          _buildMenuItem(
-            context,
-            icon: Icons.share,
-            title: 'Share Task',
-            onTap: () {
-              Navigator.pop(context);
-              Share.share(task.title);
             },
           ),
           _buildMenuItem(

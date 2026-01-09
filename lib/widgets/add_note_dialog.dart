@@ -25,29 +25,31 @@ class _AddNoteDialogState extends State<AddNoteDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       title: const Text('Add Note'),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          TextField(
-            controller: _titleController,
-            decoration: const InputDecoration(
-              labelText: 'Title (optional)',
-              hintText: 'Give your note a title...',
-              border: OutlineInputBorder(),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              controller: _titleController,
+              decoration: const InputDecoration(
+                labelText: 'Title (optional)',
+                hintText: 'Give your note a title...',
+                border: OutlineInputBorder(),
+              ),
             ),
-          ),
-          const SizedBox(height: 12),
-          TextField(
-            controller: _contentController,
-            autofocus: true,
-            decoration: const InputDecoration(
-              labelText: 'Content',
-              hintText: 'Write your note...',
-              border: OutlineInputBorder(),
-            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: _contentController,
+              autofocus: true,
+              decoration: const InputDecoration(
+                labelText: 'Content',
+                hintText: 'Write your note...',
+                border: OutlineInputBorder(),
+              ),
             maxLines: 5,
-          ),
-        ],
+            ),
+          ],
+        ),
       ),
       actions: [
         TextButton(

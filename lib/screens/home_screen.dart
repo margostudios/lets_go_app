@@ -11,7 +11,6 @@ import 'search_screen.dart';
 import 'completed_history_screen.dart';
 import 'sign_in_screen.dart';
 import '../widgets/locked_content.dart';
-import 'package:share_plus/share_plus.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -149,8 +148,6 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         content += '• ${affirmation.text}\n\n';
       }
     }
-
-    Share.share(content);
   }
 
   @override
@@ -201,18 +198,6 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
               ],
             ),
           ),
-          TextButton(
-            onPressed: _shareContent,
-            style: TextButton.styleFrom(
-              foregroundColor: Colors.white,
-              backgroundColor: Colors.white.withOpacity(0.2),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(20),
-              ),
-            ),
-            child: const Text('Share'),
-          ),
-          const SizedBox(width: 16),
         ],
         bottom: TabBar(
           controller: _tabController,

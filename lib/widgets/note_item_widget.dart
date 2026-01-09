@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../models/note.dart';
 import '../services/app_provider.dart';
-import 'package:share_plus/share_plus.dart';
 import '../screens/view_note_screen.dart';
 import 'edit_note_dialog.dart';
 
@@ -104,15 +103,6 @@ class _ContextMenu extends StatelessWidget {
                 context: context,
                 builder: (context) => EditNoteDialog(note: note),
               );
-            },
-          ),
-          _buildMenuItem(
-            context,
-            icon: Icons.share,
-            title: 'Share Note',
-            onTap: () {
-              Navigator.pop(context);
-              Share.share(note.content);
             },
           ),
           _buildMenuItem(

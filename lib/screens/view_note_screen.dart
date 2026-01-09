@@ -3,7 +3,6 @@ import 'package:provider/provider.dart';
 import '../models/note.dart';
 import '../services/app_provider.dart';
 import '../widgets/edit_note_dialog.dart';
-import 'package:share_plus/share_plus.dart';
 
 class ViewNoteScreen extends StatelessWidget {
   final Note note;
@@ -91,20 +90,6 @@ class ViewNoteScreen extends StatelessWidget {
                 ).then((_) {
                   Navigator.pop(context);
                 });
-              },
-            ),
-            _buildMenuItem(
-              context,
-              icon: Icons.share,
-              title: 'Share Note',
-              onTap: () {
-                Navigator.pop(context);
-                String shareText = '';
-                if (note.title != null && note.title!.isNotEmpty) {
-                  shareText = '${note.title}\n\n';
-                }
-                shareText += note.content;
-                Share.share(shareText);
               },
             ),
             _buildMenuItem(
